@@ -55,7 +55,7 @@
                       ];
                       swap = {
                         swapfile = {
-                          size = "6G";
+                          size = "16G";
                         };
                       };
                     };

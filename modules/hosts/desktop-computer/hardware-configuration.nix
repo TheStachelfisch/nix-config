@@ -35,7 +35,7 @@
       boot.extraModulePackages = [ ];
       boot.kernelParams = [
         "split_lock_mitigate=0"
-        "amdgpu.vm_update_mode=3"
+        # "amdgpu.vm_update_mode=3"
       ];
       boot.kernel.sysctl = {
         "vm.max_map_count" = 2147483642;
@@ -78,7 +78,7 @@
       };
 
       boot.kernel.sysctl = {
-        "vm.swappiness" = 100;
+        "vm.swappiness" = 60;
       };
 
       services.keyd.keyboards = {
@@ -101,6 +101,9 @@
       };
 
       environment.etc."fan2go/fan2go.yaml".text = /* yaml */ ''
+        tempRollingWindowSize: 35
+        rpmRollingWindowSize: 20
+
         fans:
           - id: aio_pump
             hwmon:
@@ -144,13 +147,6 @@
               pwmChannel: 10
             neverStop: false
             curve: cpu_balanced_curve
-          # - id: gpu_fan
-          # hwmon:
-          #   platform: "amdgpu.*"
-          #   rpmchannel: 1
-          #   pwmchannel: 1
-          # neverstop: false
-          # curve: gpu_balanced_curve
         sensors:
           - id: cpu_temp
             hwmon:
@@ -162,54 +158,48 @@
               index: 2
         curves:
           - id: aio_pump_curve
-            staircase:
+            linear:
               sensor: cpu_temp
-              hysteresis:
-                down: 5
               steps:
-                - 0: 35%
-                - 75: 60%
-                - 85: 90%
+                - 0: 40%
+                - 50: 40%
+                - 72: 60%
+                - 85: 85%
           - id: vrm_fan_curve
-            staircase:
+            linear:
               sensor: cpu_temp
-              hysteresis:
-                down: 5
               steps:
                 - 0: 0%
-                - 71: 30%
+                - 62: 0%
+                - 75: 25%
                 - 85: 50%
           - id: cpu_balanced_curve
-            staircase:
+            linear:
               sensor: cpu_temp
-              hysteresis:
-                down: 6
               steps:
                 - 0: 7%
-                - 68: 25%
+                - 58: 7%
+                - 68: 22%
                 - 78: 45%
-                - 85: 85%
+                - 86: 85%
           - id: slim_fan_curve
-            staircase:
+            linear:
               sensor: cpu_temp
-              hysteresis:
-                down: 6
               steps:
-                - 0: 25%
-                - 68: 40%
+                - 0: 23%
+                - 58: 23%
+                - 68: 38%
                 - 78: 55%
-                - 85: 90%
+                - 86: 85%
           - id: gpu_balanced_curve
-            staircase:
+            linear:
               sensor: gpu_temp
-              hysteresis:
-                down: 5
               steps:
                 - 0: 7%
-                - 60: 15%
-                - 68: 28%
-                - 78: 45%
-                - 85: 60%
+                - 56: 7%
+                - 66: 22%
+                - 78: 48%
+                - 85: 75%
       '';
     };
 }
