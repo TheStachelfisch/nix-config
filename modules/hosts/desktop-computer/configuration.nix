@@ -26,17 +26,6 @@
 
       boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-      services.ollama = {
-        enable = true;
-        package = pkgs.ollama-vulkan;
-      };
-
-      services.open-webui = {
-        enable = true;
-        openFirewall = true;
-        host = "0.0.0.0";
-      };
-
       # TODO: Maybe move into separate module
       services.avahi = {
         enable = true;

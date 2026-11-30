@@ -38,7 +38,7 @@
           dotnet-ef
 
           # TODO: Move this into an office module
-          libreoffice-qt-fresh
+          libreoffice-qt
           vista-fonts
           poppins
 
