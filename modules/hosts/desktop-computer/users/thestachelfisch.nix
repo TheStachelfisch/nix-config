@@ -21,6 +21,11 @@
         };
       };
 
+      # TODO: Remove once rider is updated to 2026.3.X
+      nixpkgs.config.permittedInsecurePackages = [
+        "rider-2026.2.4"
+      ];
+
       home-manager.users.thestachelfisch = {
         imports = with inputs.self.modules.homeManager; [
           thestachelfisch
@@ -33,7 +38,7 @@
           eden
           orca-slicer
 
-          jetbrains.rider
+          rider
           dotnet-sdk_10
           dotnet-ef
 
