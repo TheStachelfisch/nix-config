@@ -20,7 +20,9 @@
         enable = true;
         package =
           (pkgs.unstable-small.klipper.override {
-            extraPythonPackages = _ps: [ pkgs.local.cartographer3d-plugin ];
+            extraPythonPackages = ps: [
+              (pkgs.local.cartographer3d-plugin.override { python3Packages = ps; })
+            ];
           }).overrideAttrs
             (oldAttrs: {
               postInstall = (oldAttrs.postInstall or "") + ''

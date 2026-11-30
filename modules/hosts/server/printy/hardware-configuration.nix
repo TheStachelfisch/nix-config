@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.modules.nixos.printy =
     {
@@ -9,6 +9,7 @@
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
+        inputs.nixos-hardware.nixosModules.raspberry-pi-4
       ];
 
       boot.initrd.availableKernelModules = [ ];
@@ -18,6 +19,12 @@
 
       boot.loader.grub.enable = false;
       boot.loader.generic-extlinux-compatible.enable = true;
+
+      fileSystems."/boot/firmware" = {
+        device = "/dev/disk/by-uuid/2178-694E";
+        fsType = "vfat";
+        options = [ "nofail" ];
+      };
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/44444444-4444-4444-8888-888888888888";

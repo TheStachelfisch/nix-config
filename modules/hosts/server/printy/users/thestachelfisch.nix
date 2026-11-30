@@ -7,8 +7,6 @@
     { ... }:
     {
       imports = with inputs.self.modules.nixos; [
-        inputs.nixos-hardware.nixosModules.raspberry-pi-4
-
         thestachelfisch
       ];
 
